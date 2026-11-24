@@ -1,0 +1,6 @@
+{
+  "name": "حاسبة أقساط السيارات في مصر",
+  "description": "حاسبة ومقارنة أقساط السيارات في مصر لحساب الفائدة المتناقصة والثابتة ومقارنة عروض البنوك والمعارض بدقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

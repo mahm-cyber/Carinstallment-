@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom fintech range sliders for Light (Navy) and Dark (Emerald) themes */
+input[type="range"].fintech-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+input[type="range"].fintech-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #0f2942;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 41, 66, 0.35);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+}
+
+input[type="range"].fintech-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].fintech-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #0f2942;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 41, 66, 0.35);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  input[type="range"].fintech-slider {
+    height: 6px;
+  }
+
+  input[type="range"].fintech-slider::-webkit-slider-thumb,
+  input[type="range"].fintech-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.dark input[type="range"].fintech-slider::-webkit-slider-thumb {
+  background: #10b981;
+  border: 3px solid #0f172a;
+  box-shadow: 0 1px 6px rgba(16, 185, 129, 0.45);
+}
+
+.dark input[type="range"].fintech-slider::-moz-range-thumb {
+  background: #10b981;
+  border: 3px solid #0f172a;
+  box-shadow: 0 1px 6px rgba(16, 185, 129, 0.45);
+}
+
+input[type="range"].fintech-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.25);
+}
+
+.dark input[type="range"].fintech-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+}
