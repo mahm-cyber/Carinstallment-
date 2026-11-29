@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#0b1b2d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle inner border -->
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#10b981" stroke-opacity="0.22" stroke-width="4"/>
+  <!-- Stylized Modern Car Silhouette -->
+  <path d="M116 296 L148 228 C156 210 174 198 194 198 L318 198 C338 198 356 210 364 228 L396 296 C410 302 418 316 418 332 L418 358 C418 368 410 376 400 376 L378 376 C374 352 354 334 330 334 C306 334 286 352 282 376 L230 376 C226 352 206 334 182 334 C158 334 138 352 134 376 L112 376 C102 376 94 368 94 358 L94 332 C94 316 102 302 116 296 Z" fill="#ffffff"/>
+  <!-- Windshield cutout -->
+  <path d="M168 286 L186 236 C190 226 198 220 209 220 L303 220 C314 220 322 226 326 236 L344 286 Z" fill="#0f2942"/>
+  <!-- Wheels -->
+  <circle cx="182" cy="378" r="34" fill="#10b981"/>
+  <circle cx="182" cy="378" r="14" fill="#0f2942"/>
+  <circle cx="330" cy="378" r="34" fill="#10b981"/>
+  <circle cx="330" cy="378" r="14" fill="#0f2942"/>
+  <!-- Percentage Emblem Badge Top -->
+  <circle cx="256" cy="126" r="46" fill="url(#accent)"/>
+  <line x1="234" y1="148" x2="278" y2="104" stroke="#0b1b2d" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="238" cy="108" r="8" fill="#0b1b2d"/>
+  <circle cx="274" cy="144" r="8" fill="#0b1b2d"/>
+</svg>

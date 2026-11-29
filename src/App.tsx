@@ -33,6 +33,8 @@ import { AmortizationTable } from './components/AmortizationTable';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { InterestGuideModal } from './components/InterestGuideModal';
 import { EligibilityPanel } from './components/EligibilityPanel';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 const THEME_STORAGE_KEY = 'eg_auto_loan_theme';
 const STATE_STORAGE_KEY = 'eg_auto_loan_state_v1';
@@ -144,13 +146,17 @@ export default function App() {
   const [copiedCompare, setCopiedCompare] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Sync theme class on <html> and save preference to localStorage
+  // Sync theme class on <html>, browser theme-color meta, and save preference to localStorage
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#0f2942');
     }
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
@@ -314,8 +320,10 @@ export default function App() {
             <span className="hidden sm:inline">حاسبة أقساط السيارات في مصر</span>
           </h1>
 
-          {/* Zone 2 & 3: History & Dark Mode Toggle */}
+          {/* Zone 2 & 3: Install PWA, History & Dark Mode Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <PWAInstallButton />
+
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -872,6 +880,9 @@ export default function App() {
         isOpen={interestGuideOpen}
         onClose={() => setInterestGuideOpen(false)}
       />
+
+      {/* Offline Connectivity Indicator */}
+      <OfflineIndicator />
 
       {/* Toast Notification */}
       {toast && (
